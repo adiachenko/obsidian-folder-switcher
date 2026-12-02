@@ -1,0 +1,10 @@
+{
+  "id": "folder-switcher",
+  "name": "Folder Switcher",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "Quickly search folders and jump to them in the sidebar File Explorer.",
+  "author": "Alexander Diachenko",
+  "authorUrl": "https://github.com/adiachenko",
+  "isDesktopOnly": false
+}

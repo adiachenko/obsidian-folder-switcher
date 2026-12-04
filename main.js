@@ -1,30 +1,3 @@
-/*
- * Folder Switcher — Obsidian plugin
- *
- * Requirements:
- * - Expose a single command ("Jump to folder") that opens a native fuzzy-search
- *   modal listing all non-root folders in the vault.
- * - On selection:
- *   1. Open and reveal the File Explorer sidebar if collapsed or inactive.
- *   2. Collapse all non-root folders in the File Explorer first.
- *   3. Reveal and expand only the selected folder (and its ancestor chain).
- *   4. Focus the File Explorer leaf and the selected folder so arrow-key
- *      navigation works immediately.
- * - Stay zero-dependency and buildless: plain CommonJS `main.js` + `manifest.json`
- *   only, compatible with both desktop and mobile Obsidian.
- *
- * Maintenance notes:
- * - Obsidian's public plugin API does not cover File Explorer tree manipulation.
- *   If an Obsidian update breaks jumping, collapsing, or focus, check these
- *   internal File Explorer view members first:
- *   - `view.fileItems` — path-keyed map of explorer items (`item.file`, `item.setCollapsed`)
- *   - `view.revealInFolder(folder)` — expands ancestor folders and scrolls into view
- *   - `item.setCollapsed(boolean)` — collapses/expands a folder node (must skip root)
- *   - `view.tree.setFocusedItem(item, true)` — highlights and focuses the tree node
- * - `await this.app.workspace.revealLeaf(leaf)` runs before focusing the tree so
- *   focus is applied after `FuzzySuggestModal` finishes closing.
- */
-
 const { FuzzySuggestModal, Plugin, TFolder } = require("obsidian");
 
 class FolderSwitcherModal extends FuzzySuggestModal {

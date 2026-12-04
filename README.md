@@ -18,7 +18,3 @@ No build step is required.
 1. Copy `main.js` and `manifest.json` into `<your-vault>/.obsidian/plugins/folder-switcher/`.
 2. In Obsidian, disable **Restricted mode** under **Settings → Community plugins** and enable **Folder Switcher**.
 3. Bind a shortcut to **Folder Switcher: Jump to folder** under **Settings → Hotkeys**.
-
-## Maintenance
-
-The plugin relies on Obsidian's internal File Explorer view methods (`fileItems`, `revealInFolder`, `setCollapsed`, and `tree.setFocusedItem`), as Obsidian's public plugin API does not expose tree manipulation. See the header comment in [`main.js`](main.js) for the full requirements and internal API notes.
